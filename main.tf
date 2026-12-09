@@ -5,5 +5,14 @@ resource "azurerm_api_management_product_group" "api_management_product_groups" 
   group_name          = each.value.group_name
   product_id          = each.value.product_id
   resource_group_name = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
